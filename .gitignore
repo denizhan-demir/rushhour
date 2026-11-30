@@ -1,0 +1,22 @@
+# Maven build output
+target/
+
+# Local database file created at runtime
+*.db
+*.sqlite
+
+# Log files
+logs/
+*.log
+
+# IDE settings
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS noise
+.DS_Store
+Thumbs.db

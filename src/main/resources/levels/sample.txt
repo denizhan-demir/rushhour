@@ -1,0 +1,10 @@
+# Sample level for two-player Rush Hour.
+# '.' is an empty cell, every other character is a cell of the vehicle with that id.
+# A is your hero car (leaves on the right), B is the machine's (leaves on the left).
+# Run with: java -jar target/rushhour-1.0-SNAPSHOT.jar src/main/resources/levels/sample.txt
+.C....D.....
+.C....D.EE..
+AA.F........
+...F...G..BB
+.......G....
+KKK......LLL
