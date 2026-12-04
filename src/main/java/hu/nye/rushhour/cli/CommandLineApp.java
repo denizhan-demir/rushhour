@@ -308,6 +308,10 @@ public final class CommandLineApp {
      */
     private final class ConsoleListener implements GameListener {
 
+
+        /** Number of moves played so far in this match. */
+        private int moveCount;
+
         /** Creates the listener; it writes to the output of the enclosing app. */
         ConsoleListener() {
         }
@@ -321,7 +325,9 @@ public final class CommandLineApp {
          */
         @Override
         public void onMove(final Owner player, final Move move, final Board after) {
-            out.println((player == Owner.HUMAN ? "You played " : "Machine played ") + move.notation());
+            moveCount++;
+            out.println("Turn " + moveCount + ": "
+                    + (player == Owner.HUMAN ? "You played " : "Machine played ") + move.notation());
             out.print(BoardRenderer.render(after));
         }
 
@@ -338,6 +344,8 @@ public final class CommandLineApp {
                 case DRAW -> "Draw: nobody can move.";
                 case IN_PROGRESS -> "The game was interrupted.";
             });
+
+            out.println("Moves played: " + moveCount);
         }
     }
 }

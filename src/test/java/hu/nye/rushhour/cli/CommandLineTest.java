@@ -157,5 +157,7 @@ class CommandLineTest {
     void playsAGameToTheEnd() throws IOException {
         run("new 3 6", "add A a2 2 h", "add B e3 2 h", "play", "A out", "quit");
         assertTrue(printed().contains("You won!"));
+        assertTrue(printed().contains("Turn 1: You played A out"));
+        assertTrue(printed().contains("Moves played: 1"));
     }
 }
