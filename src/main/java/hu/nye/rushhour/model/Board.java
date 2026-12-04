@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Collections;
 
 /**
  * An immutable snapshot of the whole playing field: its size, every vehicle on
@@ -117,7 +118,7 @@ public final class Board {
             gates.put(owner, exit);
         });
 
-        this.vehicles = Map.copyOf(byId);
+        this.vehicles = Collections.unmodifiableMap(byId);
         this.occupancy = Map.copyOf(cells);
         this.exits = Map.copyOf(gates);
     }
